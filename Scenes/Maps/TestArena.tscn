@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://5kgsukqoka1m"]
+
+[sub_resource type="Environment" id="Environment_qo83x"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_b8bk0"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_okl7x"]
+size = Vector3(30, 1, 30)
+
+[node name="TestArena" type="Node3D" unique_id=1464793177]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1529017615]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, -1.3385897, 5.1108294, -2.4502716)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1242623590]
+environment = SubResource("Environment_qo83x")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1926186288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1597424996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07796991, 0.04781258, -0.48839903)
+mesh = SubResource("BoxMesh_b8bk0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1592278176]
+shape = SubResource("BoxShape3D_okl7x")
